@@ -51,14 +51,19 @@ def generate_summary(equipment, issue, action_taken, status):
     if not all([equipment.strip(), issue.strip(), action_taken.strip()]):
         raise ValueError("Equipment, issue and action cannot be empty.")
 
+    # Remove existing trailing full stops to prevent duplicate punctuation.
+    clean_action = action_taken.strip().rstrip(".")
+
+    summary = (
+        f"{equipment.strip()} experienced {issue.strip()}. "
+        f"Action taken: {clean_action}. "
+        f"Current status: {status}."
+    )
+
     return {
         "equipment": equipment,
         "issue": issue,
         "action_taken": action_taken,
         "status": status,
-        "summary": (
-            f"{equipment} experienced {issue}. "
-            f"Action taken: {action_taken}. "
-            f"Current status: {status}."
-        )
+        "summary": summary
     }
